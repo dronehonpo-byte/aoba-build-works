@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AOBA BUILD WORKS | 地域に根ざした建設会社</title>
+  <meta name="description" content="新築・リフォーム・店舗施工・修繕工事まで。地域に根ざした建設会社として、安心できる施工品質をお届けします。" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50:  '#f0f3f9',
+              100: '#dde4f0',
+              200: '#bfcce4',
+              300: '#94aad2',
+              400: '#6484bc',
+              500: '#4366a5',
+              600: '#34508b',
+              700: '#2b4172',
+              800: '#27385e',
+              900: '#1a2540',
+              950: '#0f1628',
+            },
+            wood: {
+              50:  '#fdf8f2',
+              100: '#f9eed9',
+              200: '#f2d9b0',
+              300: '#e8be7e',
+              400: '#dc9e4a',
+              500: '#d08530',
+              600: '#b96a25',
+              700: '#9a5120',
+              800: '#7d4220',
+              900: '#67381d',
+            },
+            cream: '#FAF7F2',
+          },
+          fontFamily: {
+            sans:  ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ===== BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: #1a2540;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    #header.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    #header .logo-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .nav-link {
+      position: relative;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: #2b4172;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      overflow: hidden;
+    }
+    .hero-slides { position: absolute; inset: 0; }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(15,22,40,0.72) 0%,
+        rgba(15,22,40,0.45) 50%,
+        rgba(15,22,40,0.25) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 5%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .hero-title span {
+      display: block;
+      color: #e8be7e;
+    }
+    .hero-sub {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      color: rgba(255,255,255,0.85);
+      line-height: 1.9;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #2b4172;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #1a2540;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 28px;
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      transition: background 0.3s, border-color 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat-item {
+      text-align: center;
+      padding: 20px 16px;
+    }
+    .stat-num {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #e8be7e;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .hero-dots {
+      position: absolute;
+      bottom: 100px; right: 5%;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+    }
+    .hero-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .hero-dot.active {
+      background: #e8be7e;
+      transform: scale(1.3);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #2b4172;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #1a2540;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    .section-divider {
+      width: 48px; height: 3px;
+      background: #2b4172;
+      margin: 16px 0 24px;
+    }
+    .section-divider.center { margin: 16px auto 24px; }
+
+    /* ===== WORRY SECTION ===== */
+    .worry-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: #fff;
+      border-radius: 8px;
+      border-left: 4px solid #2b4172;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .worry-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    /* ===== REASON CARDS ===== */
+    .reason-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-top: 4px solid #2b4172;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .reason-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+    .reason-num {
+      font-family: 'Inter', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #dde4f0;
+      line-height: 1;
+    }
+
+    /* ===== SERVICE CARDS ===== */
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+    }
+    .service-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover .service-card-img {
+      transform: scale(1.06);
+    }
+    .service-card-body {
+      padding: 24px;
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: #dde4f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* ===== WORKS CARDS ===== */
+    .works-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .works-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.15);
+    }
+    .works-card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+    .works-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .works-card:hover .works-card-img {
+      transform: scale(1.08);
+    }
+    .works-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,22,40,0.65) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .works-card:hover .works-card-overlay { opacity: 1; }
+    .works-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: #dde4f0;
+      color: #2b4172;
+      letter-spacing: 0.05em;
+    }
+    .works-card-body { padding: 20px 22px 24px; }
+    .works-card-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a2540;
+      margin-bottom: 8px;
+    }
+    .works-meta {
+      font-size: 0.78rem;
+      color: #6484bc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    /* ===== FLOW STEPS ===== */
+    .flow-step {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      padding-bottom: 40px;
+    }
+    .flow-step:last-child { padding-bottom: 0; }
+    .flow-step-line {
+      position: absolute;
+      left: 23px;
+      top: 48px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #2b4172, #dde4f0);
+    }
+    .flow-step:last-child .flow-step-line { display: none; }
+    .flow-num {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: #2b4172;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 12px rgba(43,65,114,0.35);
+    }
+    .flow-content {
+      flex: 1;
+      padding-top: 8px;
+    }
+
+    /* ===== QUALITY SECTION ===== */
+    .quality-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 24px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.3s;
+    }
+    .quality-item:hover {
+      background: rgba(255,255,255,0.14);
+    }
+    .quality-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(232,190,126,0.2);
+      border: 2px solid rgba(232,190,126,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    /* ===== VOICE CARDS ===== */
+    .voice-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .voice-card::before {
+      content: '\201C';
+      font-family: 'Inter', serif;
+      font-size: 5rem;
+      color: #dde4f0;
+      position: absolute;
+      top: -8px; left: 16px;
+      line-height: 1;
+    }
+    .voice-stars { color: #d08530; font-size: 0.9rem; }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border-bottom: 1px solid #e5e9f0;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #1a2540;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: color 0.3s;
+    }
+    .faq-question:hover { color: #2b4172; }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #dde4f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .faq-item.open .faq-icon {
+      background: #2b4172;
+      transform: rotate(45deg);
+    }
+    .faq-item.open .faq-icon svg { color: #fff; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      font-size: 0.9rem;
+      color: #4a5568;
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta-bg {
+      background: linear-gradient(135deg, #1a2540 0%, #2b4172 60%, #34508b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -10%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(232,190,126,0.06);
+    }
+    .btn-primary-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #e8be7e;
+      color: #1a2540;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 40px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary-lg:hover {
+      background: #dc9e4a;
+      transform: translateY(-2px);
+    }
+    .btn-outline-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 36px;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      transition: background 0.3s, border-color 0.3s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline-lg:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f1628;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-link {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-link:hover { color: #e8be7e; }
+
+    /* ===== MOBILE MENU ===== */
+    #mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15,22,40,0.97);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-nav-link {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.3s;
+    }
+    .mobile-nav-link:hover { color: #e8be7e; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0f3f9; }
+    ::-webkit-scrollbar-thumb { background: #94aad2; border-radius: 3px; }
+
+    /* ===== RESPONSIVE TWEAKS ===== */
+    @media (max-width: 768px) {
+      .hero-stats { position: relative; }
+      .flow-step { flex-direction: column; gap: 12px; }
+      .flow-step-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="py-4 px-5 md:px-10">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="logo-text text-white text-xl tracking-widest" id="logo">
+      AOBA <span class="text-wood-300">BUILD</span> WORKS
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-7">
+      <a href="#reasons"  class="nav-link text-white/80 hover:text-white">選ばれる理由</a>
+      <a href="#services" class="nav-link text-white/80 hover:text-white">事業内容</a>
+      <a href="#works"    class="nav-link text-white/80 hover:text-white">施工事例</a>
+      <a href="#flow"     class="nav-link text-white/80 hover:text-white">家づくりの流れ</a>
+      <a href="#company"  class="nav-link text-white/80 hover:text-white">会社情報</a>
+      <a href="#faq"      class="nav-link text-white/80 hover:text-white">FAQ</a>
+    </nav>
+
+    <!-- CTA + Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 bg-wood-400 hover:bg-wood-500 text-white text-sm font-semibold px-5 py-2.5 rounded transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        お問い合わせ
+      </a>
+      <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="メニュー">
+        <span class="block w-6 h-0.5 bg-white transition-all" id="hb1"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all" id="hb2"></span>
+        <span class="block w-6 h-0.5 bg-white transition-all" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu">
+  <button id="mobile-close" class="absolute top-6 right-6 text-white/70 hover:text-white">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+  <a href="#reasons"  class="mobile-nav-link" onclick="closeMobileMenu()">選ばれる理由</a>
+  <a href="#services" class="mobile-nav-link" onclick="closeMobileMenu()">事業内容</a>
+  <a href="#works"    class="mobile-nav-link" onclick="closeMobileMenu()">施工事例</a>
+  <a href="#flow"     class="mobile-nav-link" onclick="closeMobileMenu()">家づくりの流れ</a>
+  <a href="#company"  class="mobile-nav-link" onclick="closeMobileMenu()">会社情報</a>
+  <a href="#faq"      class="mobile-nav-link" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contact"  class="btn-primary-lg mt-4" onclick="closeMobileMenu()">お問い合わせ</a>
+</div>
+
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1600&q=80&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content max-w-7xl mx-auto">
+    <div class="hero-badge reveal">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      地域密着 25年の実績
+    </div>
+    <h1 class="hero-title reveal reveal-delay-1">
+      住まいと街を、<br />
+      <span>確かな技術で支える。</span>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      新築・リフォーム・店舗施工・修繕工事まで。<br />
+      地域に根ざした建設会社として、安心できる施工品質をお届けします。
+    </p>
+    <div class="flex flex-wrap gap-4 reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+        無料相談をする
+      </a>
+      <a href="#works" class="btn-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        施工事例を見る
+      </a>
+    </div>
+  </div>
+
+  <!-- Slide Dots -->
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+    <div class="hero-dot" onclick="goToSlide(3)"></div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="hero-stats">
+    <div class="max-w-7xl mx-auto grid grid-cols-3">
+      <div class="stat-item border-r border-white/20">
+        <div class="stat-num" data-count="480">0</div>
+        <div class="stat-label">施工実績（件以上）</div>
+      </div>
+      <div class="stat-item border-r border-white/20">
+        <div class="stat-num" data-count="25">0</div>
+        <div class="stat-label">地域密着（年）</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="satisfaction-num">0</div>
+        <div class="stat-label">お客様満足度（%）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WORRY SECTION ===== -->
+<section class="py-20 md:py-28 bg-cream" id="worry">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">WORRY</span>
+      <h2 class="section-title">こんなお悩みはありませんか？</h2>
+      <div class="section-divider center"></div>
+      <p class="text-gray-500 text-sm max-w-xl mx-auto">住まいや建物に関するお悩みは、まずはお気軽にご相談ください。</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="worry-card reveal reveal-delay-1">
+        <div class="text-navy-700 mt-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">家づくりを何から始めればいいかわからない</p>
+      </div>
+      <div class="worry-card reveal reveal-delay-2">
+        <div class="text-navy-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">リフォーム費用の相場がわからない</p>
+      </div>
+      <div class="worry-card reveal reveal-delay-3">
+        <div class="text-navy-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">信頼できる施工会社を探している</p>
+      </div>
+      <div class="worry-card reveal reveal-delay-4">
+        <div class="text-navy-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">古くなった外壁や屋根が気になっている</p>
+      </div>
+      <div class="worry-card reveal reveal-delay-5">
+        <div class="text-navy-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">店舗やオフィスの内装を相談したい</p>
+      </div>
+      <div class="worry-card reveal reveal-delay-6">
+        <div class="text-navy-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <p class="text-sm font-medium text-navy-900 leading-relaxed">工事後のアフターサポートも重視したい</p>
+      </div>
+    </div>
+    <div class="text-center mt-12 reveal">
+      <a href="#contact" class="btn-primary inline-flex">
+        まずは無料相談する
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== REASONS ===== -->
+<section class="py-20 md:py-28 bg-white" id="reasons">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">WHY CHOOSE US</span>
+      <h2 class="section-title">AOBA BUILD WORKSが<br class="sm:hidden" />選ばれる理由</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reason-card reveal reveal-delay-1">
+        <div class="reason-num">01</div>
+        <div class="w-10 h-10 rounded-lg bg-navy-100 flex items-center justify-center mb-4 mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2 text-base">地域密着で<br />相談しやすい対応</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">地元に根ざして25年。顔が見える関係だからこそ、気軽に相談できる環境を大切にしています。</p>
+      </div>
+      <div class="reason-card reveal reveal-delay-2">
+        <div class="reason-num">02</div>
+        <div class="w-10 h-10 rounded-lg bg-navy-100 flex items-center justify-center mb-4 mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2 text-base">見積もりから施工まで<br />丁寧でわかりやすい説明</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">専門用語を使わず、費用・工期・工程を分かりやすくご説明。納得してから進められます。</p>
+      </div>
+      <div class="reason-card reveal reveal-delay-3">
+        <div class="reason-num">03</div>
+        <div class="w-10 h-10 rounded-lg bg-navy-100 flex items-center justify-center mb-4 mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2 text-base">新築・リフォーム・修繕まで<br />幅広く対応</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">新築から小さな修繕まで、住まいに関するあらゆるご要望に一社でお応えします。</p>
+      </div>
+      <div class="reason-card reveal reveal-delay-4">
+        <div class="reason-num">04</div>
+        <div class="w-10 h-10 rounded-lg bg-navy-100 flex items-center justify-center mb-4 mt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-navy-900 mb-2 text-base">施工後のアフターサポートも<br />充実</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">引き渡し後も定期点検や迅速な対応で、長く安心して暮らせる住まいをサポートします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== SERVICES ===== -->
+<section class="py-20 md:py-28 bg-cream" id="services">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">SERVICES</span>
+      <h2 class="section-title">事業内容</h2>
+      <div class="section-divider center"></div>
+      <p class="text-gray-500 text-sm max-w-xl mx-auto">住まいと建物に関するあらゆるニーズに、ワンストップでお応えします。</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop" alt="新築住宅" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">新築住宅</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">暮らし方や家族構成に合わせた、長く安心して住める家づくりを行います。</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&auto=format&fit=crop" alt="リフォーム・リノベーション" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">リフォーム・リノベーション</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">水回り、内装、間取り変更など、住まいの悩みに合わせて最適な改修をご提案します。</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80&auto=format&fit=crop" alt="店舗・オフィス施工" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-2 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">店舗・オフィス施工</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">飲食店、美容室、事務所など、事業の魅力が伝わる空間づくりを支援します。</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="外壁・屋根工事" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">外壁・屋根工事</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">外壁塗装、屋根修繕、防水工事など、建物を長く守る施工を行います。</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-5">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80&auto=format&fit=crop" alt="水回り工事" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">水回り工事</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">キッチン、浴室、洗面、トイレなど、毎日の使いやすさを重視して施工します。</p>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-6">
+        <div class="overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80&auto=format&fit=crop" alt="メンテナンス・修繕" class="service-card-img" loading="lazy" />
+        </div>
+        <div class="service-card-body">
+          <div class="service-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-navy-900 text-base mb-2">メンテナンス・修繕</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">小さな修繕から定期点検まで、住まいの安心を継続的に支えます。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WORKS ===== -->
+<section class="py-20 md:py-28 bg-white" id="works">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">WORKS</span>
+      <h2 class="section-title">施工事例</h2>
+      <div class="section-divider center"></div>
+      <p class="text-gray-500 text-sm max-w-xl mx-auto">実際の施工事例をご覧ください。お客様のご要望に合わせた多彩な実績をご紹介します。</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 justify-center mb-10 reveal">
+      <button class="works-filter active px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-700 bg-navy-700 text-white transition-all" data-filter="all">すべて</button>
+      <button class="works-filter px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 transition-all" data-filter="新築">新築</button>
+      <button class="works-filter px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 transition-all" data-filter="リフォーム">リフォーム</button>
+      <button class="works-filter px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 transition-all" data-filter="店舗">店舗施工</button>
+      <button class="works-filter px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 transition-all" data-filter="外壁">外壁工事</button>
+      <button class="works-filter px-4 py-2 text-sm font-medium rounded-full border border-navy-200 text-navy-600 hover:bg-navy-50 transition-all" data-filter="水回り">水回り</button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="works-grid">
+
+      <div class="works-card reveal reveal-delay-1" data-category="新築">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80&auto=format&fit=crop" alt="光が差し込む木の家" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">新築</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">光が差し込む木の家</h3>
+          <div class="works-meta mb-3">
+            <span>🏠 新築住宅</span>
+            <span>📍 東京都町田市</span>
+            <span>⏱ 工期5ヶ月</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">吹き抜けと大開口窓で自然光を最大限に取り込んだ木造2階建て。無垢材をふんだんに使用した温もりある住まい。</p>
+        </div>
+      </div>
+
+      <div class="works-card reveal reveal-delay-2" data-category="リフォーム">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&auto=format&fit=crop" alt="家族が集まるLDKリフォーム" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">リフォーム</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">家族が集まるLDKリフォーム</h3>
+          <div class="works-meta mb-3">
+            <span>🔨 リフォーム</span>
+            <span>📍 神奈川県横浜市</span>
+            <span>⏱ 工期3週間</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">壁を撤去してオープンなLDKに変更。キッチンをアイランド型に刷新し、家族の時間が増えた明るい空間に。</p>
+        </div>
+      </div>
+
+      <div class="works-card reveal reveal-delay-3" data-category="店舗">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80&auto=format&fit=crop" alt="カフェ店舗内装工事" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">店舗施工</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">カフェ店舗内装工事</h3>
+          <div class="works-meta mb-3">
+            <span>☕ 店舗施工</span>
+            <span>📍 東京都世田谷区</span>
+            <span>⏱ 工期1ヶ月</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">木材と鉄の素材感を活かしたインダストリアルカフェ。オーナーのビジョンを形にした居心地のよい空間。</p>
+        </div>
+      </div>
+
+      <div class="works-card reveal reveal-delay-4" data-category="外壁">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop" alt="外壁塗装と屋根メンテナンス" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">外壁工事</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">外壁塗装と屋根メンテナンス</h3>
+          <div class="works-meta mb-3">
+            <span>🏗 外壁・屋根</span>
+            <span>📍 埼玉県川口市</span>
+            <span>⏱ 工期2週間</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">築20年の住宅の外壁を高耐候性塗料で塗り替え。屋根の防水処理も同時施工し、建物の寿命を延ばした。</p>
+        </div>
+      </div>
+
+      <div class="works-card reveal reveal-delay-5" data-category="水回り">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80&auto=format&fit=crop" alt="築30年マンションの水回り改修" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">水回り</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">築30年マンションの水回り改修</h3>
+          <div class="works-meta mb-3">
+            <span>🚿 水回り</span>
+            <span>📍 東京都杉並区</span>
+            <span>⏱ 工期10日</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">浴室・洗面・トイレを一括リフォーム。最新設備への入れ替えで使い勝手と清潔感が格段に向上。</p>
+        </div>
+      </div>
+
+      <div class="works-card reveal reveal-delay-6" data-category="店舗">
+        <div class="works-card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80&auto=format&fit=crop" alt="オフィスの間仕切り改修" class="works-card-img" loading="lazy" />
+          <div class="works-card-overlay"></div>
+          <div class="absolute top-3 left-3">
+            <span class="works-card-tag">オフィス施工</span>
+          </div>
+        </div>
+        <div class="works-card-body">
+          <h3 class="works-card-title">オフィスの間仕切り改修</h3>
+          <div class="works-meta mb-3">
+            <span>🏢 オフィス施工</span>
+            <span>📍 東京都渋谷区</span>
+            <span>⏱ 工期2週間</span>
+          </div>
+          <p class="text-xs text-gray-500 leading-relaxed">ガラスパーティションで開放感を保ちながら個室空間を確保。業務効率とデザイン性を両立した改修。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <a href="#contact" class="btn-primary inline-flex">
+        施工事例について相談する
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FLOW ===== -->
+<section class="py-20 md:py-28 bg-cream" id="flow">
+  <div class="max-w-5xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">PROCESS</span>
+      <h2 class="section-title">家づくり・施工の流れ</h2>
+      <div class="section-divider center"></div>
+      <p class="text-gray-500 text-sm max-w-xl mx-auto">初めてのご相談から引き渡しまで、丁寧にサポートします。</p>
+    </div>
+    <div class="max-w-2xl mx-auto">
+
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-step-line"></div>
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 01</div>
+            <h3 class="font-bold text-navy-900 mb-2">お問い合わせ・無料相談</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">電話・メール・フォームからお気軽にご連絡ください。どんな小さなご相談でも丁寧にお聞きします。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-step-line"></div>
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 02</div>
+            <h3 class="font-bold text-navy-900 mb-2">現地調査・ヒアリング</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">担当者が現地を訪問し、建物の状態やご要望を詳しくヒアリング。状況を正確に把握します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step reveal reveal-delay-3">
+        <div class="flow-step-line"></div>
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 03</div>
+            <h3 class="font-bold text-navy-900 mb-2">プラン・お見積もりのご提案</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">ヒアリング内容をもとに最適なプランと明確なお見積もりをご提示。費用の内訳もわかりやすくご説明します。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step reveal reveal-delay-4">
+        <div class="flow-step-line"></div>
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 04</div>
+            <h3 class="font-bold text-navy-900 mb-2">ご契約・着工準備</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">内容にご納得いただいてからご契約。工程表をご共有し、着工に向けた準備を進めます。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step reveal reveal-delay-5">
+        <div class="flow-step-line"></div>
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 05</div>
+            <h3 class="font-bold text-navy-900 mb-2">施工・品質確認</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">熟練の職人が丁寧に施工。進捗状況を随時ご報告し、品質チェックを徹底して行います。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step reveal reveal-delay-6">
+        <div class="flow-num">6</div>
+        <div class="flow-content">
+          <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-wood-400">
+            <div class="text-xs font-semibold text-wood-500 mb-1 tracking-widest">STEP 06</div>
+            <h3 class="font-bold text-navy-900 mb-2">お引き渡し・アフターサポート</h3>
+            <p class="text-sm text-gray-500 leading-relaxed">完成後に丁寧にご説明してお引き渡し。引き渡し後も定期点検や迅速な対応でサポートを続けます。</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== QUALITY ===== -->
+<section class="py-20 md:py-28" style="background: linear-gradient(135deg, #1a2540 0%, #2b4172 60%, #27385e 100%);" id="quality">
+  <div class="max-w-5xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label" style="color: #e8be7e;">QUALITY</span>
+      <h2 class="section-title text-white mt-2">見えない部分まで、丁寧に。</h2>
+      <div class="section-divider center" style="background: #e8be7e;"></div>
+      <p class="text-white/70 text-sm max-w-2xl mx-auto leading-relaxed">
+        完成後に見えなくなる構造や下地、配線、断熱、防水といった部分こそ、建物の安心を支える大切な工程です。<br />
+        AOBA BUILD WORKSでは、見た目の美しさだけでなく、長く安心して暮らせる品質を大切にしています。
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="quality-item reveal reveal-delay-1">
+        <div class="quality-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-wood-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">丁寧な現地調査</h3>
+        <p class="text-sm text-white/65 leading-relaxed text-center">現地の状況を細部まで確認し、最適な施工プランを立案します。見落としのない調査が品質の基盤です。</p>
+      </div>
+      <div class="quality-item reveal reveal-delay-2">
+        <div class="quality-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-wood-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">わかりやすい見積書</h3>
+        <p class="text-sm text-white/65 leading-relaxed text-center">費用の内訳を項目別に明示。追加費用が発生する場合も事前にご説明し、透明性のある取引を徹底します。</p>
+      </div>
+      <div class="quality-item reveal reveal-delay-3">
+        <div class="quality-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-wood-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">施工後の定期サポート</h3>
+        <p class="text-sm text-white/65 leading-relaxed text-center">引き渡し後も定期点検を実施。小さな変化も見逃さず、長く安心して暮らせる住まいを守り続けます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== VOICES ===== -->
+<section class="py-20 md:py-28 bg-white" id="voices">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">CUSTOMER VOICE</span>
+      <h2 class="section-title">お客様の声</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="voice-card reveal reveal-delay-1">
+        <div class="voice-stars mb-3 pt-6">★★★★★</div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5">「リフォームの相談が初めてで不安でしたが、費用や工期を丁寧に説明してもらえたので安心してお願いできました。仕上がりも想像以上で大満足です。」</p>
+        <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+          <div class="w-10 h-10 rounded-full bg-navy-100 flex items-center justify-center text-navy-700 font-bold text-sm">T.S</div>
+          <div>
+            <div class="text-sm font-semibold text-navy-900">T.S 様</div>
+            <div class="text-xs text-gray-400">東京都 / LDKリフォーム</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal reveal-delay-2">
+        <div class="voice-stars mb-3 pt-6">★★★★★</div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5">「外壁の劣化が気になっていたところ、近所の方に紹介してもらいました。現地調査から見積もりまでとても丁寧で、施工後は見違えるほど綺麗になりました。」</p>
+        <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+          <div class="w-10 h-10 rounded-full bg-navy-100 flex items-center justify-center text-navy-700 font-bold text-sm">K.M</div>
+          <div>
+            <div class="text-sm font-semibold text-navy-900">K.M 様</div>
+            <div class="text-xs text-gray-400">埼玉県 / 外壁塗装工事</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal reveal-delay-3">
+        <div class="voice-stars mb-3 pt-6">★★★★★</div>
+        <p class="text-sm text-gray-600 leading-relaxed mb-5">「カフェの内装をお願いしましたが、イメージをしっかり汲み取ってくれて、理想以上の空間になりました。工期も予定通りで、開店準備がスムーズに進みました。」</p>
+        <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+          <div class="w-10 h-10 rounded-full bg-navy-100 flex items-center justify-center text-navy-700 font-bold text-sm">Y.H</div>
+          <div>
+            <div class="text-sm font-semibold text-navy-900">Y.H 様</div>
+            <div class="text-xs text-gray-400">東京都 / カフェ店舗施工</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FAQ ===== -->
+<section class="py-20 md:py-28 bg-cream" id="faq">
+  <div class="max-w-3xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="space-y-0 reveal">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>相談や見積もりは無料ですか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">はい、初回のご相談・現地調査・お見積もりはすべて無料です。費用が発生するのはご契約後からとなりますので、お気軽にご相談ください。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>小さな修繕でも依頼できますか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">もちろんです。ドアの建て付け調整や壁のひび割れ補修など、小さな修繕にも対応しています。「こんなことで相談していいのかな」と思わず、まずはお気軽にご連絡ください。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>工事中は住みながらでも大丈夫ですか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">工事の規模や内容によって異なりますが、多くのリフォーム工事は居住しながら施工可能です。生活への影響を最小限にするよう工程を組み、事前に詳しくご説明します。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>対応エリアはどこですか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">東京都・神奈川県・埼玉県・千葉県を中心に対応しています。エリア外のご相談も内容によっては対応できる場合がありますので、まずはお問い合わせください。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>リフォームローンの相談はできますか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">はい、リフォームローンや各種補助金・助成金のご相談も承っています。お客様の状況に合わせた資金計画のアドバイスも行っていますので、お気軽にご相談ください。</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>アフターサポートはありますか？</span>
+          <div class="faq-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-navy-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">はい、引き渡し後も定期点検（1年・3年・5年）を実施しています。また、施工後に気になる点が出た場合は、迅速に対応いたします。長期的なお付き合いを大切にしています。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== COMPANY ===== -->
+<section class="py-20 md:py-28 bg-white" id="company">
+  <div class="max-w-5xl mx-auto px-5 md:px-10">
+    <div class="text-center mb-14 reveal">
+      <span class="section-label">COMPANY</span>
+      <h2 class="section-title">会社情報</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal reveal-left">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80&auto=format&fit=crop" alt="施工現場" class="w-full h-72 object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-transparent"></div>
+          <div class="absolute bottom-6 left-6">
+            <div class="font-inter font-bold text-white text-xl tracking-widest">AOBA BUILD WORKS</div>
+            <div class="text-white/70 text-sm mt-1">地域に根ざし、暮らしを支える建設パートナー。</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-right">
+        <table class="w-full text-sm">
+          <tbody>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium whitespace-nowrap w-32">会社名</td>
+              <td class="py-3.5 text-navy-900 font-medium">AOBA BUILD WORKS（アオバ ビルド ワークス）</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">所在地</td>
+              <td class="py-3.5 text-navy-900">〒194-0000 東京都町田市緑が丘1-2-3 AOBAビル2F</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">電話番号</td>
+              <td class="py-3.5 text-navy-900">042-000-0000</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">メール</td>
+              <td class="py-3.5 text-navy-900">info@aoba-build.example</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">営業時間</td>
+              <td class="py-3.5 text-navy-900">平日 9:00〜18:00（土曜 9:00〜17:00）</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">定休日</td>
+              <td class="py-3.5 text-navy-900">日曜・祝日</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">設立</td>
+              <td class="py-3.5 text-navy-900">2000年4月</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 pr-6 text-gray-400 font-medium">対応エリア</td>
+              <td class="py-3.5 text-navy-900">東京都・神奈川県・埼玉県・千葉県</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta-bg py-24 md:py-32" id="contact">
+  <div class="max-w-4xl mx-auto px-5 md:px-10 text-center relative z-10">
+    <div class="reveal">
+      <span class="section-label" style="color: #e8be7e;">CONTACT</span>
+      <h2 class="section-title text-white mt-2 mb-4">住まいのこと、まずはお気軽に<br />ご相談ください。</h2>
+      <div class="section-divider center" style="background: #e8be7e;"></div>
+      <p class="text-white/70 text-sm leading-relaxed mb-10 max-w-xl mx-auto">
+        新築・リフォーム・修繕・店舗施工まで、建物に関するお悩みを丁寧にお聞きします。<br />
+        現地調査やお見積もりのご相談も承ります。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="tel:042-000-0000" class="btn-primary-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          無料相談をする
+        </a>
+        <a href="#works" class="btn-outline-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          施工事例を見る
+        </a>
+      </div>
+    </div>
+    <!-- Contact Info Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 reveal">
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-5 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-wood-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <div class="text-white/50 text-xs mb-1">お電話</div>
+        <div class="text-white font-bold">042-000-0000</div>
+        <div class="text-white/50 text-xs mt-1">平日 9:00〜18:00</div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-5 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-wood-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        <div class="text-white/50 text-xs mb-1">メール</div>
+        <div class="text-white font-bold text-sm">info@aoba-build.example</div>
+        <div class="text-white/50 text-xs mt-1">24時間受付</div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-5 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-wood-300 mx-auto mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <div class="text-white/50 text-xs mb-1">対応エリア</div>
+        <div class="text-white font-bold text-sm">東京・神奈川・埼玉・千葉</div>
+        <div class="text-white/50 text-xs mt-1">出張相談も可能</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="py-12 md:py-16">
+  <div class="max-w-6xl mx-auto px-5 md:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="font-inter font-bold text-white text-lg tracking-widest mb-3">
+          AOBA <span class="text-wood-400">BUILD</span> WORKS
+        </div>
+        <p class="text-sm text-white/50 leading-relaxed mb-4">地域に根ざし、暮らしを支える建設パートナー。<br />新築からリフォーム・修繕まで、住まいのことなら何でもご相談ください。</p>
+        <div class="space-y-1.5 text-sm text-white/50">
+          <div>📍 〒194-0000 東京都町田市緑が丘1-2-3 AOBAビル2F</div>
+          <div>📞 042-000-0000</div>
+          <div>✉ info@aoba-build.example</div>
+          <div>🕐 平日 9:00〜18:00 / 土曜 9:00〜17:00</div>
+        </div>
+      </div>
+      <!-- Nav -->
+      <div>
+        <div class="text-white/80 font-semibold text-sm mb-4 tracking-wider">MENU</div>
+        <ul class="space-y-2">
+          <li><a href="#reasons"  class="footer-link">選ばれる理由</a></li>
+          <li><a href="#services" class="footer-link">事業内容</a></li>
+          <li><a href="#works"    class="footer-link">施工事例</a></li>
+          <li><a href="#flow"     class="footer-link">家づくりの流れ</a></li>
+          <li><a href="#company"  class="footer-link">会社情報</a></li>
+          <li><a href="#faq"      class="footer-link">よくある質問</a></li>
+          <li><a href="#contact"  class="footer-link">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <!-- Service -->
+      <div>
+        <div class="text-white/80 font-semibold text-sm mb-4 tracking-wider">SERVICE</div>
+        <ul class="space-y-2">
+          <li><a href="#services" class="footer-link">新築住宅</a></li>
+          <li><a href="#services" class="footer-link">リフォーム・リノベーション</a></li>
+          <li><a href="#services" class="footer-link">店舗・オフィス施工</a></li>
+          <li><a href="#services" class="footer-link">外壁・屋根工事</a></li>
+          <li><a href="#services" class="footer-link">水回り工事</a></li>
+          <li><a href="#services" class="footer-link">メンテナンス・修繕</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-xs text-white/30">© 2024 AOBA BUILD WORKS. All rights reserved.</p>
+      <p class="text-xs text-white/25 italic">※ 掲載内容はポートフォリオ用の架空情報です。実在の会社・人物・住所とは一切関係ありません。</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ===== HEADER SCROLL =====
+  const header = document.getElementById('header');
+  const logo = document.getElementById('logo');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  function updateHeader() {
+    if (window.scrollY > 60) {
+      header.classList.add('scrolled');
+      logo.classList.remove('text-white');
+      logo.classList.add('text-navy-900');
+      navLinks.forEach(l => {
+        l.classList.remove('text-white/80', 'hover:text-white');
+        l.classList.add('text-navy-600', 'hover:text-navy-900');
+      });
+    } else {
+      header.classList.remove('scrolled');
+      logo.classList.add('text-white');
+      logo.classList.remove('text-navy-900');
+      navLinks.forEach(l => {
+        l.classList.add('text-white/80', 'hover:text-white');
+        l.classList.remove('text-navy-600', 'hover:text-navy-900');
+      });
+    }
+  }
+  window.addEventListener('scroll', updateHeader);
+  updateHeader();
+
+  // ===== HERO SLIDESHOW =====
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let currentSlide = 0;
+
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+  }
+
+  setInterval(() => {
+    goToSlide((currentSlide + 1) % slides.length);
+  }, 5000);
+
+  // ===== COUNTER ANIMATION =====
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  let countersStarted = false;
+  function startCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+    document.querySelectorAll('[data-count]').forEach(el => {
+      animateCounter(el, parseInt(el.dataset.count), '+');
+    });
+    animateCounter(document.getElementById('satisfaction-num'), 96, '%');
+  }
+
+  // ===== SCROLL REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.closest('#hero')) startCounters();
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Start hero reveals immediately
+  document.querySelectorAll('#hero .reveal').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 300);
+  });
+  setTimeout(startCounters, 800);
+
+  // ===== MOBILE MENU =====
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hb1 = document.getElementById('hb1');
+  const hb2 = document.getElementById('hb2');
+  const hb3 = document.getElementById('hb3');
+
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+    if (mobileMenu.classList.contains('open')) {
+      hb1.style.transform = 'translateY(8px) rotate(45deg)';
+      hb2.style.opacity = '0';
+      hb3.style.transform = 'translateY(-8px) rotate(-45deg)';
+    } else {
+      hb1.style.transform = '';
+      hb2.style.opacity = '';
+      hb3.style.transform = '';
+    }
+  });
+
+  document.getElementById('mobile-close').addEventListener('click', closeMobileMenu);
+
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    hb1.style.transform = '';
+    hb2.style.opacity = '';
+    hb3.style.transform = '';
+  }
+
+  // ===== FAQ TOGGLE =====
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ===== WORKS FILTER =====
+  const filterBtns = document.querySelectorAll('.works-filter');
+  const worksCards = document.querySelectorAll('#works-grid .works-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-navy-700', 'text-white', 'border-navy-700');
+        b.classList.add('text-navy-600');
+      });
+      btn.classList.add('bg-navy-700', 'text-white', 'border-navy-700');
+      btn.classList.remove('text-navy-600');
+
+      const filter = btn.dataset.filter;
+      worksCards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.style.display = '';
+          setTimeout(() => card.style.opacity = '1', 10);
+        } else {
+          card.style.opacity = '0';
+          setTimeout(() => card.style.display = 'none', 300);
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
